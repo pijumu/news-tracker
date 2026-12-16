@@ -1,0 +1,30 @@
+services:
+  prometheus:
+    networks: [dashboards, collector-metrics, api-metrics]
+    image: prom/prometheus:v3.5.0
+    ports: ["127.0.0.1:9190:9090"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - metrics:/prometheus
+  grafana:
+    networks: [dashboards]
+    image: grafana/grafana:12.1.1
+    ports: ["127.0.0.1:3100:3000"]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_USERS_DEFAULT_LANGUAGE: ru-RU
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /boards/analyzer.json
+    volumes:
+      - ./provisioning:/etc/grafana/provisioning:ro
+      - ./dashboards:/boards:ro
+      - grafana:/var/lib/grafana
+
+volumes:
+  metrics:
+  grafana:
+
+networks:
+  dashboards: {}
+  collector-metrics: {internal: true}
+  api-metrics: {internal: true}

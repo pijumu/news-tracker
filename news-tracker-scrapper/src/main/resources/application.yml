@@ -1,0 +1,42 @@
+server.port: -1
+spring:
+  task.scheduling.pool.size: 5
+  datasource:
+    url: jdbc:postgresql://db1:5432,db2:5432,db3:5432/tracker?targetServerType=primary&connectTimeout=2&socketTimeout=8&hostRecheckSeconds=2&tcpKeepAlive=true&reWriteBatchedInserts=true
+    username: tracker
+    password: local-tracker
+    hikari:
+      connection-timeout: 4000
+      validation-timeout: 1500
+      initialization-fail-timeout: -1
+      maximum-pool-size: 6
+      minimum-idle: 2
+  flyway:
+    schemas: scrapper
+    default-schema: scrapper
+    connect-retries: 12
+  data.redis.repositories.enabled: false
+  kafka:
+    admin.fail-fast: true
+    bootstrap-servers: kafka1:9092,kafka2:9092,kafka3:9092
+    consumer:
+      group-id: candle-windows-v1
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 1
+    listener.ack-mode: record
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        request.timeout.ms: 8000
+        delivery.timeout.ms: 30000
+        max.block.ms: 10000
+        retry.backoff.ms: 500
+management:
+  server.port: 8081
+  endpoints.web.exposure.include: health,prometheus
+  metrics.distribution.percentiles-histogram:
+    scrapper.fetch: true
+    scrapper.cycle: true
+    scrapper.moex: true

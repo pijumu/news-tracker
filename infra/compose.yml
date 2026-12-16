@@ -1,0 +1,60 @@
+name: news-tracker
+
+include:
+  - patroni/compose.yml
+  - kafka/compose.yml
+  - monitoring/compose.yml
+  - llm/compose.yml
+
+x-java: &java
+  restart: unless-stopped
+  mem_limit: 640m
+  depends_on: [kafka1, kafka2, kafka3]
+
+services:
+  redis:
+    networks: [cache]
+    image: redis:7.2-alpine
+    command: redis-server --maxmemory 64mb --maxmemory-policy allkeys-lru
+
+  scrapper:
+    mem_limit: 768m
+    networks: [sources, checkpoints, publish, collector-metrics]
+    <<: *java
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx384m -XX:ActiveProcessorCount=2"
+      TRACKER_ARCHIVE: ${TRACKER_ARCHIVE:-true}
+      TRACKER_RBC: ${TRACKER_RBC:-false}
+    build: { context: .., dockerfile: infra/Dockerfile, args: { MODULE: news-tracker-scrapper } }
+
+  analyzer:
+    networks: [api, cache, market, consume, inference, api-metrics]
+    depends_on: [redis, kafka1, kafka2, kafka3]
+    <<: *java
+    environment:
+      LLM_URL: ${LLM_URL:-http://llm-endpoint:8080/v1/chat/completions}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5-1.5b}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_PROTOCOL: ${LLM_PROTOCOL:-openai}
+      LLM_THRESHOLD: ${LLM_THRESHOLD:-75}
+    build: { context: .., dockerfile: infra/Dockerfile, args: { MODULE: news-tracker-analyzer } }
+
+  frontend:
+    networks: [web, api]
+    build: ../frontend
+    depends_on: [analyzer]
+    ports: ["127.0.0.1:8180:80"]
+
+  firewall-demo:
+    profiles: [demo]
+    build: firewall
+    network_mode: service:frontend
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN]
+    read_only: true
+
+networks:
+  web: {}
+  api: {internal: true}
+  cache: {internal: true}
+  sources: {}

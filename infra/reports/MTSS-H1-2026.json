@@ -1,0 +1,14 @@
+{
+  "ticker": "MTSS",
+  "period": "H1",
+  "year": 2026,
+  "url": "https://cdn.financemarker.ru/reports/2026/MOEX/M/MTSS_2026_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=7",
+  "pdf": {
+    "file": "MTSS-H1-2026.pdf",
+    "page": 7,
+    "row": "Выручка",
+    "column": 2,
+    "divisor": 1000,
+    "decimal": "."
+  }
+}

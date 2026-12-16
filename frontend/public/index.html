@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>News Tracker · Акции</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <a class="brand" href="/"
+          ><img src="/mark.svg" alt="" width="31" /> News Tracker</a
+        >
+        <span class="time">Мосбиржа <span id="clock"></span></span>
+        <button
+          id="saved"
+          title="Сохранённые новости"
+          aria-label="Сохранённые новости"
+          data-icon="bookmark"
+        >
+          <span>Сохранённые</span>
+        </button>
+        <button
+          id="theme"
+          class="icon"
+          title="Переключить тему"
+          aria-label="Переключить тему"
+        ></button>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav id="companies" aria-label="Выбор компании"></nav>
+      <div class="layout">
+        <div class="left">
+          <section id="chart-card" class="card">
+            <div class="instrument">
+              <div id="company"></div>
+              <div id="price"></div>
+            </div>
+            <div
+              id="chart"
+              tabindex="0"
+              role="group"
+              aria-label="График цены. Стрелки переключают даты, плюс и минус меняют масштаб. Нажмите точку, чтобы прочитать новость."
+            ></div>
+            <div class="toolbar">
+              <div id="period" class="switch" aria-label="Период"></div>
+              <button
+                id="expand"
+                class="icon"
+                data-icon="expand"
+                aria-label="Развернуть график"
+                title="Развернуть график"
+              ></button>
+            </div>
+            <div class="event-footer">
+              <span id="event-caption"></span
+              ><button hidden id="return">Весь период</button>
+            </div>
+          </section>
+          <section class="card reports">
+            <div class="section-title">
+              <h2 id="metric">Финансы</h2>
+              <div
+                id="period-report"
+                class="switch"
+                aria-label="Отчётный период"
+              >
+                <button data-report="FY" aria-pressed="true">Год</button
+                ><button data-report="H1" aria-pressed="false">
+                  I полугодие
+                </button>
+              </div>
+            </div>
+            <div class="report-body">
+              <div>
+                <div id="report-summary" aria-live="polite"></div>
+                <a
+                  id="report-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                ></a>
+              </div>
+              <div id="report-chart"></div>
+            </div>
+            <div id="opinion" hidden></div>
+          </section>
+        </div>
+        <section class="card stories" aria-label="Новости компании">
+          <div class="section-title">
+            <h2>События <span id="total"></span></h2>
+            <button
+              class="icon"
+              id="info"
+              data-icon="info"
+              title="Как определяется влияние"
+              aria-label="Как определяется влияние"
+            ></button>
+          </div>
+          <div id="filter" class="switch" aria-label="Отбор событий">
+            <button data-value="ALL" aria-pressed="true">Все</button
+            ><button data-value="IMPORTANT">Важные</button
+            ><button data-value="DEALS">Бизнес</button>
+          </div>
+          <div id="group" hidden>
+            <span>События по метке</span><button>Вернуться к ленте</button>
+          </div>
+
+          <div id="articles" tabindex="0" aria-label="Лента событий"></div>
+        </section>
+      </div>
+      <footer>
+        Цены MOEX с задержкой · Время московское · Движение за 120 торговых
+        минут после публикации
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <div class="section-title">
+        <h2></h2>
+        <button class="icon" data-icon="close" aria-label="Закрыть"></button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

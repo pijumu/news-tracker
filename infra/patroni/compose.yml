@@ -1,0 +1,47 @@
+x-postgres: &postgres
+  image: news-tracker-patroni:17
+  build: .
+  depends_on: [etcd]
+  env_file: patroni.env
+  networks: [patroni, checkpoints, market]
+  restart: unless-stopped
+
+services:
+  etcd:
+    networks: [patroni]
+    image: quay.io/coreos/etcd:v3.5.17
+    command: etcd --data-dir=/etcd-data --listen-client-urls=http://0.0.0.0:2379 --advertise-client-urls=http://etcd:2379
+    volumes: [coordination:/etcd-data]
+    restart: unless-stopped
+  db1:
+    <<: *postgres
+    environment:
+      PATRONI_NAME: db1
+      PATRONI_RESTAPI_CONNECT_ADDRESS: db1:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: db1:5432
+    volumes: [pg1:/var/lib/patroni]
+  db2:
+    <<: *postgres
+    environment:
+      PATRONI_NAME: db2
+      PATRONI_RESTAPI_CONNECT_ADDRESS: db2:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: db2:5432
+    volumes: [pg2:/var/lib/patroni]
+  db3:
+    <<: *postgres
+    environment:
+      PATRONI_NAME: db3
+      PATRONI_RESTAPI_CONNECT_ADDRESS: db3:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: db3:5432
+    volumes: [pg3:/var/lib/patroni]
+
+volumes:
+  coordination:
+  pg1:
+  pg2:
+  pg3:
+
+networks:
+  patroni: {internal: true}
+  checkpoints: {internal: true}
+  market: {internal: true}

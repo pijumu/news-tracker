@@ -1,0 +1,34 @@
+x-broker: &broker
+  image: apache/kafka:4.2.0
+  env_file: broker.env
+  networks: [publish, consume]
+  restart: unless-stopped
+
+services:
+  kafka1:
+    <<: *broker
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka1:9092
+    volumes: [log1:/var/lib/kafka/data]
+  kafka2:
+    <<: *broker
+    environment:
+      KAFKA_NODE_ID: 2
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka2:9092
+    volumes: [log2:/var/lib/kafka/data]
+  kafka3:
+    <<: *broker
+    environment:
+      KAFKA_NODE_ID: 3
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka3:9092
+    volumes: [log3:/var/lib/kafka/data]
+
+volumes:
+  log1:
+  log2:
+  log3:
+
+networks:
+  publish: {internal: true}
+  consume: {internal: true}

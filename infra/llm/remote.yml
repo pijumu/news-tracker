@@ -1,0 +1,7 @@
+# Opt-in egress for a model running outside Compose.
+services:
+  analyzer:
+    networks: [model-egress]
+
+networks:
+  model-egress: {}

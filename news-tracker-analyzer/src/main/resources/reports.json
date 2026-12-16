@@ -1,0 +1,416 @@
+{
+  "SBER": {
+    "metric": "Чистая прибыль",
+    "unit": "млрд ₽",
+    "points": [
+      {
+        "year": 2022,
+        "value": 270.5,
+        "url": "https://www.sberbank.com/ru/investor-relations/groupresults/ifrs_2022",
+        "period": "FY"
+      },
+      {
+        "year": 2023,
+        "value": 1508.6,
+        "url": "https://www.sberbank.com/ru/investor-relations/groupresults/ifrs__2023",
+        "period": "FY"
+      },
+      {
+        "year": 2024,
+        "value": 1580.3,
+        "url": "https://www.sberbank.com/ru/investor-relations/groupresults/results_of_work_on_ifrs_q42024",
+        "period": "FY"
+      },
+      {
+        "year": 2025,
+        "value": 1705.9,
+        "url": "https://www.sberbank.com/ru/investor-relations/groupresults/ifrs_february26_reporting_for_the_4th_quarter",
+        "period": "FY"
+      },
+      {
+        "year": 2023,
+        "value": 737.5,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/S/SBER_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2024,
+        "value": 816.1,
+        "url": "https://cdn.financemarker.ru/reports/2025/MOEX/S/SBER_2025_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2025,
+        "value": 859,
+        "url": "https://cdn.financemarker.ru/reports/2025/MOEX/S/SBER_2025_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2026,
+        "value": 1019.1,
+        "url": "https://www.sberbank.com/ru/news-and-media/press-releases/article?blockID=7&lang=ru&newsID=c3c08571-e23c-4f13-9210-bfa50c7d04ed&regionID=32&type=NEWS",
+        "period": "H1"
+      }
+    ]
+  },
+  "YDEX": {
+    "metric": "Выручка",
+    "unit": "млрд ₽",
+    "points": [
+      {
+        "year": 2022,
+        "value": 521.7,
+        "url": "https://ir.yandex.ru/press-releases?id=15-02-2023&year=2023",
+        "period": "FY"
+      },
+      {
+        "year": 2023,
+        "value": 800.1,
+        "url": "https://ir.yandex.ru/press-releases?id=15-02-2024&year=2024",
+        "period": "FY"
+      },
+      {
+        "year": 2024,
+        "value": 1094.6,
+        "url": "https://ir.yandex.ru/financial-releases?report=q4&year=2024",
+        "period": "FY"
+      },
+      {
+        "year": 2025,
+        "value": 1441.1,
+        "url": "https://ir.yandex.ru/financial-releases?report=q4&year=2025",
+        "period": "FY"
+      },
+      {
+        "year": 2022,
+        "value": 223.758,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/Y/YNDX_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=7",
+        "period": "H1"
+      },
+      {
+        "year": 2023,
+        "value": 345.77,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/Y/YNDX_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=7",
+        "period": "H1"
+      },
+      {
+        "year": 2024,
+        "value": 477.6,
+        "url": "https://ir.yandex.ru/financial-releases?report=q2&year=2025",
+        "period": "H1"
+      },
+      {
+        "year": 2025,
+        "value": 639,
+        "url": "https://ir.yandex.ru/financial-releases?report=q2&year=2025",
+        "period": "H1"
+      },
+      {
+        "year": 2026,
+        "value": 759,
+        "url": "https://ir.yandex.ru/financial-releases?report=q2&year=2026",
+        "period": "H1"
+      }
+    ]
+  },
+  "T": {
+    "metric": "Чистая прибыль",
+    "unit": "млрд ₽",
+    "points": [
+      {
+        "year": 2022,
+        "value": 20.8,
+        "url": "https://www.tbank.ru/invest/social/profile/T-Technologies/11919fe3-daba-4cd9-8c7e-dbd197fa0694/",
+        "period": "FY"
+      },
+      {
+        "year": 2023,
+        "value": 80.9,
+        "url": "https://www.tbank.ru/invest/social/profile/T-Technologies/11919fe3-daba-4cd9-8c7e-dbd197fa0694/",
+        "period": "FY"
+      },
+      {
+        "year": 2024,
+        "value": 122.238,
+        "url": "https://cdn.tbank-online.com/static/documents/85af956c-f778-4621-aebd-132fb0217e2b.pdf#page=9",
+        "period": "FY"
+      },
+      {
+        "year": 2025,
+        "value": 192.414,
+        "url": "https://cdn.tbank-online.com/static/documents/85af956c-f778-4621-aebd-132fb0217e2b.pdf#page=9",
+        "period": "FY"
+      },
+      {
+        "year": 2022,
+        "value": 4.451,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/T/TCSG_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=5",
+        "period": "H1"
+      },
+      {
+        "year": 2023,
+        "value": 36.596,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/T/TCSG_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=5",
+        "period": "H1"
+      },
+      {
+        "year": 2024,
+        "value": 45.738,
+        "url": "https://cdn.financemarker.ru/reports/2024/MOEX/T/T_2024_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2025,
+        "value": 80.21,
+        "url": "https://t-technologies.ru/results/",
+        "period": "H1"
+      },
+      {
+        "year": 2026,
+        "value": 74.5,
+        "url": "https://t-technologies.ru/results/",
+        "period": "H1"
+      }
+    ]
+  },
+  "RAGR": {
+    "metric": "Выручка",
+    "unit": "млрд ₽",
+    "points": [
+      {
+        "year": 2022,
+        "value": 240.23,
+        "url": "https://ar2023.rusagrogroup.ru/key-financial-results/",
+        "period": "FY"
+      },
+      {
+        "year": 2023,
+        "value": 277.33,
+        "url": "https://ar2023.rusagrogroup.ru/key-financial-results/",
+        "period": "FY"
+      },
+      {
+        "year": 2024,
+        "value": 340.09,
+        "url": "https://www.rusagrogroup.ru/fileadmin/files/financial_statements/12M2025_FinancialStatements.pdf#page=8",
+        "period": "FY"
+      },
+      {
+        "year": 2025,
+        "value": 396.45,
+        "url": "https://www.rusagrogroup.ru/fileadmin/files/financial_statements/12M2025_FinancialStatements.pdf#page=8",
+        "period": "FY"
+      },
+      {
+        "year": 2022,
+        "value": 127.23,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/A/AGRO_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=2",
+        "period": "H1"
+      },
+      {
+        "year": 2023,
+        "value": 106.549,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/A/AGRO_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=2",
+        "period": "H1"
+      },
+      {
+        "year": 2024,
+        "value": 138.848,
+        "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/ru/pdf/6M25_RUS_PressRelease_RA_v6.pdf#page=2",
+        "period": "H1"
+      },
+      {
+        "year": 2025,
+        "value": 167.774,
+        "url": "https://www.rusagrogroup.ru/fileadmin/files/reports/ru/pdf/6M25_RUS_PressRelease_RA_v6.pdf#page=2",
+        "period": "H1"
+      },
+      {
+        "year": 2026,
+        "value": 183.039,
+        "url": "https://www.rusagrogroup.ru/ru/investoram/otchety-i-publikacii/finansovaja-otchetnost/",
+        "period": "H1"
+      }
+    ]
+  },
+  "GAZP": {
+    "metric": "Выручка",
+    "unit": "млрд ₽",
+    "points": [
+      {
+        "year": 2022,
+        "value": 11674,
+        "url": "https://www.gazprom.ru/f/posts/56/691615/gazprom-ifrs-2022-12mnth-ru.pdf",
+        "period": "FY"
+      },
+      {
+        "year": 2023,
+        "value": 8541.8,
+        "url": "https://www.gazprom.ru/f/posts/24/142887/gazprom-annual-report-2023-ru.pdf#page=86",
+        "period": "FY"
+      },
+      {
+        "year": 2024,
+        "value": 10715,
+        "url": "https://www.gazprom.ru/f/posts/43/351867/gazprom-ifrs-2025-12mnth-ru.pdf",
+        "period": "FY"
+      },
+      {
+        "year": 2025,
+        "value": 9771,
+        "url": "https://www.gazprom.ru/f/posts/43/351867/gazprom-ifrs-2025-12mnth-ru.pdf",
+        "period": "FY"
+      },
+      {
+        "year": 2022,
+        "value": 6991.083,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/G/GAZP_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2023,
+        "value": 4114.28,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/G/GAZP_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2024,
+        "value": 5088.055,
+        "url": "https://cdn.financemarker.ru/reports/2025/MOEX/G/GAZP_2025_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2025,
+        "value": 4989.693,
+        "url": "https://cdn.financemarker.ru/reports/2025/MOEX/G/GAZP_2025_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2026,
+        "value": 5301.986,
+        "url": "https://cdn.financemarker.ru/reports/2026/MOEX/G/GAZP_2026_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      }
+    ]
+  },
+  "MTSS": {
+    "metric": "Выручка",
+    "unit": "млрд ₽",
+    "points": [
+      {
+        "year": 2022,
+        "value": 534.1,
+        "url": "https://storage.ir.mts.ru/mts-ir/images/documents/results/MTS_Q4_2023_Press_release_ru.pdf#page=3",
+        "period": "FY"
+      },
+      {
+        "year": 2023,
+        "value": 606,
+        "url": "https://storage.ir.mts.ru/mts-ir/images/documents/results/MTS_Q4_2023_Press_release_ru.pdf#page=3",
+        "period": "FY"
+      },
+      {
+        "year": 2024,
+        "value": 703.7,
+        "url": "https://storage.ir.mts.ru/mts-ir/images/documents/MTS_4kv_i_2025_press_reliz.pdf#page=4",
+        "period": "FY"
+      },
+      {
+        "year": 2025,
+        "value": 807.2,
+        "url": "https://storage.ir.mts.ru/mts-ir/images/documents/MTS_4kv_i_2025_press_reliz.pdf#page=4",
+        "period": "FY"
+      },
+      {
+        "year": 2022,
+        "value": 259.739,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/M/MTSS_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=7",
+        "period": "H1"
+      },
+      {
+        "year": 2023,
+        "value": 286.329,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/M/MTSS_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=7",
+        "period": "H1"
+      },
+      {
+        "year": 2024,
+        "value": 332.183,
+        "url": "https://cdn.financemarker.ru/reports/2025/MOEX/M/MTSS_2025_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=7",
+        "period": "H1"
+      },
+      {
+        "year": 2025,
+        "value": 370.906,
+        "url": "https://cdn.financemarker.ru/reports/2025/MOEX/M/MTSS_2025_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=7",
+        "period": "H1"
+      },
+      {
+        "year": 2026,
+        "value": 414.729,
+        "url": "https://cdn.financemarker.ru/reports/2026/MOEX/M/MTSS_2026_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=7",
+        "period": "H1"
+      }
+    ]
+  },
+  "PLZL": {
+    "metric": "Выручка",
+    "unit": "млрд ₽",
+    "points": [
+      {
+        "year": 2022,
+        "value": 294.067,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/P/PLZL_2023_12_Y_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=8",
+        "period": "FY"
+      },
+      {
+        "year": 2023,
+        "value": 469.607,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/P/PLZL_2023_12_Y_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=8",
+        "period": "FY"
+      },
+      {
+        "year": 2024,
+        "value": 694.768,
+        "url": "https://sustainability.polyus.com/upload/iblock/d6b/godovoy_obzor_pao_polyus_za_2025_god.pdf#page=109",
+        "period": "FY"
+      },
+      {
+        "year": 2025,
+        "value": 712.773,
+        "url": "https://sustainability.polyus.com/upload/iblock/d6b/godovoy_obzor_pao_polyus_za_2025_god.pdf#page=109",
+        "period": "FY"
+      },
+      {
+        "year": 2022,
+        "value": 145.967,
+        "url": "https://cdn.financemarker.ru/reports/2023/MOEX/P/PLZL_2023_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2023,
+        "value": 184.127,
+        "url": "https://cdn.financemarker.ru/reports/2024/MOEX/P/PLZL_2024_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2024,
+        "value": 248.157,
+        "url": "https://cdn.financemarker.ru/reports/2024/MOEX/P/PLZL_2024_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2025,
+        "value": 309.794,
+        "url": "https://cdn.financemarker.ru/reports/2026/MOEX/P/PLZL_2026_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      },
+      {
+        "year": 2026,
+        "value": 352.667,
+        "url": "https://cdn.financemarker.ru/reports/2026/MOEX/P/PLZL_2026_6_6M_%D0%9C%D0%A1%D0%A4%D0%9E.pdf#page=6",
+        "period": "H1"
+      }
+    ]
+  }
+}

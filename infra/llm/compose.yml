@@ -1,0 +1,22 @@
+services:
+  llm-endpoint:
+    networks: [inference, weights]
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:e3f7294ef852457f7eaebcd34bf021e26a5d3433d5f8f01183787debd3e109ca
+    restart: unless-stopped
+    mem_limit: 2304m
+    cpus: 4
+    entrypoint: ["/bin/sh", "/opt/start.sh"]
+    volumes: ["./start.sh:/opt/start.sh:ro", "./models:/models"]
+    environment:
+      MODEL_FILE: ${MODEL_FILE:-qwen.gguf}
+      MODEL_ALIAS: ${LLM_MODEL:-qwen2.5-1.5b}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      start_period: 5m
+      interval: 20s
+      timeout: 4s
+      retries: 5
+
+networks:
+  inference: {internal: true}
+  weights: {}
