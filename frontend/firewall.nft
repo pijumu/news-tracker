@@ -1,0 +1,27 @@
+# One atomic update of our own table in the frontend network namespace.
+add table inet news_frontend
+delete table inet news_frontend
+table inet news_frontend {
+    counter denied_in {}
+    counter denied_out {}
+
+    chain input {
+        type filter hook input priority filter; policy drop;
+        iifname "lo" accept
+        ct state established,related accept
+        iifname "web0" tcp dport 8088 counter accept
+        counter name denied_in drop
+    }
+
+    chain output {
+        type filter hook output priority filter; policy drop;
+        oifname "lo" accept
+        ct state established,related accept
+        oifname "api0" tcp dport 8080 counter accept
+        counter name denied_out drop
+    }
+
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+    }
+}

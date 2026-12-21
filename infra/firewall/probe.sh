@@ -1,21 +1,33 @@
 #!/bin/sh
 set -eu
 
-status() {
-    curl --noproxy '*' -sS -o /dev/null --max-time 5 -w '%{http_code}' http://127.0.0.1/api/hello
-}
 check() {
-    actual=$(status)
-    echo "frontend → analyzer  HTTP $actual"
-    test "$actual" = "$1"
+    expected=$1 method=$2 path=$3
+    shift 3
+    actual=$(curl --noproxy '*' -sS -o /dev/null --max-time 8 -w '%{http_code}' \
+        -X "$method" "http://127.0.0.1:8088$path" "$@")
+    echo "$method $path $*  HTTP $actual (expected $expected)"
+    test "$actual" = "$expected"
 }
 
-check 200
-# Only a timeout proves isolation. A broken command or refused connection is a failed demo.
+check 200 GET /
+check 200 GET /api/hello
+check 403 GET / -H 'Host: unknown.invalid'
+check 405 POST /api/companies
+check 404 GET /api/internal
+check 404 GET /actuator/health
+
+denied_out() {
+    nft list counter inet news_frontend denied_out | awk '/packets/ {print $2}'
+}
+before=$(denied_out)
 result=0
 connected=$(curl --noproxy '*' -s -o /dev/null --connect-timeout 2 --max-time 4 -w '%{num_connects}' "http://$1:5432/") || result=$?
 [ "$result:$connected" = 28:0 ] || { echo "Expected TCP timeout, got curl exit $result" >&2; exit 1; }
-echo "DENY frontend → db1 ($1:5432)"
+after=$(denied_out)
+[ "$after" -gt "$before" ] || { echo "denied_out did not increase" >&2; exit 1; }
+echo "DENY frontend → db1 ($1:5432)  denied_out $before → $after"
+[ "${2:-}" != --check ] || exit 0
 
 # Only our own table in the frontend network namespace. The element expires even on SIGKILL.
 table="nt_demo_$(od -An -N4 -tx4 /dev/urandom | tr -d ' ')"
@@ -29,10 +41,12 @@ add chain inet $table output { type filter hook output priority -5; policy accep
 add rule inet $table output tcp dport @blocked counter reject with tcp reset
 add element inet $table blocked { 8080 timeout 12s }
 RULES
-check 502
+check 502 GET /api/hello
+check 200 GET /
+check 405 POST /api/companies
 rules=$(nft list table inet "$table")
 echo "$rules"
 echo "$rules" | grep -Eq 'counter packets [1-9]'
 cleanup
 trap - EXIT
-check 200
+check 200 GET /api/hello

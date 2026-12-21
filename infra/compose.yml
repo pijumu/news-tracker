@@ -40,10 +40,19 @@ services:
     build: { context: .., dockerfile: infra/Dockerfile, args: { MODULE: news-tracker-analyzer } }
 
   frontend:
-    networks: [web, api]
+    restart: unless-stopped
+    networks:
+      web: {interface_name: web0, gw_priority: 1}
+      api: {interface_name: api0}
     build: ../frontend
     depends_on: [analyzer]
-    ports: ["127.0.0.1:8180:80"]
+    ports: ["127.0.0.1:8180:8088"]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777,noexec,nosuid,nodev"]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    # Only the entrypoint uses these. It drops all capabilities before exec nginx.
+    cap_add: [NET_ADMIN, CHOWN, SETUID, SETGID, SETPCAP]
 
   firewall-demo:
     profiles: [demo]

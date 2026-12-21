@@ -19,7 +19,8 @@ flowchart LR
     A -->|Невалидные сообщения| D
     R[Smart-Lab · раскрытия эмитентов] --> S --> E --> A
     A <-->|Оценки и выводы| L[llm-endpoint · Qwen]
-    F[frontend · nginx] <-->|REST| A
+    Browser[Браузер] -->|localhost:8180| F[frontend · nftables и Nginx]
+    F -->|HTTP 8080| A
     S <-->|Позиции и очередь| PG
     A <-->|Кэш цен| Cache[(Redis)]
     A <-->|JDBC primary| PG[(PostgreSQL × 3)]
@@ -37,7 +38,7 @@ flowchart LR
 
 ## Запуск
 
-Нужны JDK 25, Docker Compose v2 с поддержкой `include` и интернет для первой сборки и загрузки данных. Из корня репозитория выполните обе команды по порядку.
+Нужны JDK 25, Docker Engine 28+ на Linux с поддержкой nftables, Docker Compose 2.36+ и интернет для первой сборки и загрузки данных. Из корня репозитория выполните обе команды по порядку.
 
 ```sh
 ./gradlew build
